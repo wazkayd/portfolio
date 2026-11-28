@@ -53,6 +53,8 @@ export function createPageMetadata(title: string, description: string, path: str
       card: "summary_large_image",
       title: shareTitle,
       description,
+      site: "@wazkayd1",
+      creator: "@wazkayd1",
       images: [{ url: "/twitter-image", ...shareImage }],
     },
   };
