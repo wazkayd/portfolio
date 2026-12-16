@@ -38,6 +38,7 @@ export default function ExperiencePage() {
               <h3>{item.role}</h3>
               <p className={styles.organization}>{item.organization}</p>
               <p>{item.summary}</p>
+              {item.href && <Link href={item.href}>{item.linkLabel ?? "View the related project"} <ArrowRight size={16} aria-hidden="true" /></Link>}
             </article>
           </li>)}
         </ol> : <div className={styles.emptyState}>
