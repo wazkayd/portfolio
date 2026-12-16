@@ -1,0 +1,5 @@
+.frame { display: grid; gap: var(--space-3); min-width: 0; margin: 0; }
+.media { position: relative; aspect-ratio: 5 / 4; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: radial-gradient(circle at 18% 16%, var(--color-accent-soft), transparent 46%), var(--surface-canvas); }
+.mark { width: min(86%, 16rem); height: auto; color: var(--color-brand-600); }
+.image { object-fit: contain; }
+.frame figcaption { color: var(--text-muted); font-size: var(--text-xs); }

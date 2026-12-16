@@ -1,18 +1,19 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
+import { projectStageLabel } from "@/lib/projects";
 import type { Project, ProjectCategoryOption } from "@/types/portfolio";
 import styles from "./ProjectCard.module.css";
 
-const statusLabels = { completed: "Completed", "in-progress": "In progress", planned: "Planned" } as const;
-
 export function ProjectCard({ project, categories }: { project: Project; categories: readonly ProjectCategoryOption[] }) {
   const category = categories.find(item => item.id === project.category);
+  const stage = projectStageLabel(project);
+  const linkLabel = project.href?.startsWith("/") ? "Read case study" : "View project";
 
   return <article className={styles.card} aria-labelledby={`project-${project.slug}`}>
     <div className={styles.meta}>
-      <Badge tone="accent">{category?.label ?? "Digital product"}</Badge>
-      <span className={styles.status}>{statusLabels[project.status]}</span>
+      <Badge tone="accent">{project.domain ?? category?.label ?? "Digital product"}</Badge>
+      <span className={styles.status}>{stage}{project.period && <span className={styles.period}>{project.period}</span>}</span>
     </div>
     <h3 id={`project-${project.slug}`}>{project.name}</h3>
     <p className={styles.summary}>{project.summary}</p>
@@ -26,7 +27,7 @@ export function ProjectCard({ project, categories }: { project: Project; categor
       {project.technologies.length > 0 && <ul className={styles.technologies} aria-label={`${project.name} technologies`}>
         {project.technologies.map(technology => <li key={technology}>{technology}</li>)}
       </ul>}
-      {project.href && <Link className={styles.projectLink} href={project.href}>View project <ArrowUpRight size={16} aria-hidden="true" /></Link>}
+      {project.href && <Link className={styles.projectLink} href={project.href} aria-label={`${linkLabel} for ${project.name}`}>{linkLabel} <ArrowUpRight size={16} aria-hidden="true" /></Link>}
     </div>
   </article>;
 }

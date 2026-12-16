@@ -1,7 +1,54 @@
 import type { Capability, ExperienceHighlight, Project, ProjectCategoryOption, Service } from "@/types/portfolio";
 
 // Add only projects whose name, scope, contribution, category, and status have been confirmed.
-export const projects: Project[] = [];
+// Leave `image` unset to keep the neutral case-study artwork. Set `image.src` to a public, brand-safe asset to replace it.
+export const projects: Project[] = [
+  {
+    slug: "wyre-energy-management-system",
+    name: "WYRE Energy Management System",
+    summary: "Enterprise energy management software for organizations monitoring infrastructure across branches and devices. I built the Client Admin frontend and share Client Dashboard development with another engineer.",
+    category: "enterprise",
+    status: "in-progress",
+    stage: "Ongoing",
+    domain: "Enterprise Energy Management",
+    period: "2022 – Present",
+    role: "Senior Frontend Engineer",
+    contribution: "Primary frontend ownership of Client Admin, now jointly maintained, and shared implementation of the Client Dashboard.",
+    technologies: ["React.js", "Redux", "Ant Design", "Chart.js", "Recharts"],
+    href: "/projects/wyre-energy-management-system",
+    featured: true,
+  },
+  {
+    slug: "imperium-by-sterling-bank",
+    name: "Imperium by Sterling Bank",
+    summary: "Renewable energy platform for Sterling Bank, developed before launch. I shared the customer dashboard and admin frontend with another engineer. The platform was not in customer use during this engagement.",
+    category: "web-platform",
+    status: "pre-launch",
+    stage: "Pre-launch",
+    domain: "Renewable Energy",
+    period: "Early 2023 – Mid\u20112023",
+    role: "Frontend Engineer",
+    contribution: "Shared frontend implementation across both applications during pre-launch development, without sole ownership of either.",
+    technologies: ["React.js", "Redux", "Ant Design", "Chart.js", "Recharts"],
+    href: "/projects/imperium-by-sterling-bank",
+    featured: true,
+  },
+  {
+    slug: "loan-management-platform",
+    name: "Loan Management Platform",
+    summary: "Private-client platform for loan applications, repayment schedules, and administration. I led the full-stack implementation and handed the application over in April 2019. The client is not named.",
+    category: "web-platform",
+    status: "completed",
+    stage: "Handed over",
+    domain: "Loan management",
+    period: "Late 2018 – April 2019",
+    role: "Full-Stack Engineer",
+    contribution: "Led the full-stack build for an anonymized private client, with occasional help on selected sections, through handover in April 2019.",
+    technologies: ["HTML", "CSS", "Vanilla JavaScript", "Node.js", "Express.js", "PostgreSQL", "SendGrid"],
+    href: "/projects/loan-management-platform",
+    featured: true,
+  },
+];
 export const featuredProjects = projects.filter(project => project.featured);
 
 export const projectCategories: readonly ProjectCategoryOption[] = [
@@ -12,8 +59,17 @@ export const projectCategories: readonly ProjectCategoryOption[] = [
   { id: "web-platform", label: "Web apps & platforms", description: "Other web products, platforms, and marketplaces." },
 ];
 
-// Experience and client history are intentionally empty until verified details are supplied.
-export const experienceHighlights: ExperienceHighlight[] = [];
+// Add a highlight only when the organization, role, period, and contribution are confirmed.
+export const experienceHighlights: ExperienceHighlight[] = [
+  {
+    organization: "WYRE Energies",
+    role: "Senior Frontend Engineer",
+    period: "2022 – Present",
+    summary: "Frontend development for the WYRE Energy Management System, including the Client Admin application and Client Dashboard. The work includes React application modernization, feature development, data visualization, API integration, and frontend performance optimization.",
+    href: "/projects/wyre-energy-management-system",
+    linkLabel: "Read the WYRE case study",
+  },
+];
 
 // Existing public destination used by the homepage; no email or form endpoint is configured.
 export const publicContact = {
