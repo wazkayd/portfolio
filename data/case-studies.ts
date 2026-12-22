@@ -2,10 +2,146 @@ import type { CaseStudy } from "@/types/portfolio";
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "commercehub",
+    description: "Full-stack case study of CommerceHub, a completed and deployed single-merchant e-commerce platform with a customer storefront, merchant workspace, REST API, and PostgreSQL.",
+    lede: "A completed, deployed e-commerce platform for a single merchant. Customers can browse, buy, and track orders. The merchant can run catalogue, inventory, fulfilment, marketing, and reporting from a separate workspace.",
+    notice: "Portfolio demonstration store. Products and prices are fictional. Checkout runs in payment test mode, and no real money is taken. Paystack test-mode integration is implemented, but it has not been validated with a real test key.",
+    stackNote: "Technologies used for the storefront, merchant workspace, REST API, database, and automated tests.",
+    sections: [
+      {
+        id: "overview",
+        title: "Overview",
+        paragraphs: [
+          "CommerceHub is a single-merchant e-commerce platform. It combines a customer storefront, a merchant workspace, and a REST API backed by PostgreSQL.",
+          "The product is complete and deployed. The live storefront is linked from this page. This case study describes the product, the engineering, and the verified test coverage. It does not claim customers, revenue, or other business outcomes.",
+        ],
+      },
+      {
+        id: "context",
+        title: "Product context",
+        paragraphs: [
+          "A merchant needs one system that can sell products and also run the work behind those sales: catalogue, stock, orders, customers, discounts, and reporting. Customers need a storefront that supports browsing, checkout, and order tracking, including guest purchase.",
+          "CommerceHub was built as a portfolio product to solve that operational problem end to end. The catalogue is demonstration data. Payment handling is limited to a simulated flow and an unvalidated Paystack test-mode adapter.",
+        ],
+      },
+      {
+        id: "functionality",
+        title: "Product functionality",
+        paragraphs: [
+          "The product has two experiences: a customer storefront and a merchant workspace. Both talk to the same API.",
+        ],
+        panels: [
+          {
+            label: "Customer experience",
+            title: "Storefront",
+            paragraphs: [
+              "Customers can discover products through the catalogue, categories, and search. They can inspect product variants, see sale pricing, read reviews, and save items to a wishlist. Cart and checkout support guest and authenticated customers. Buy Now and discount codes are part of checkout.",
+            ],
+            points: [
+              "Product discovery, categories, and search",
+              "Product variants and sale pricing",
+              "Reviews and wishlist",
+              "Cart and checkout for guest and authenticated customers",
+              "Buy Now and discount codes",
+              "Stock reservation and release",
+              "Customer order tracking",
+            ],
+          },
+          {
+            label: "Merchant experience",
+            title: "Merchant workspace",
+            paragraphs: [
+              "The merchant workspace covers the operational side of the store. Access is limited to the administrator role.",
+            ],
+            points: [
+              "Dashboard",
+              "Orders",
+              "Products",
+              "Inventory",
+              "Customers",
+              "Marketing",
+              "Analytics",
+              "Reports",
+              "Settings",
+            ],
+          },
+        ],
+      },
+      {
+        id: "role",
+        title: "Role and responsibilities",
+        paragraphs: [
+          "My role was Full-Stack Engineer. I designed and built the storefront, the merchant workspace, the REST API, the PostgreSQL data model, authentication, and the automated tests.",
+        ],
+        points: [
+          "Customer storefront and merchant workspace",
+          "REST API and PostgreSQL schema, including migrations",
+          "Session-based authentication and role-based access",
+          "Cart, checkout, stock reservation, and order tracking",
+          "Merchant operations across catalogue, inventory, orders, customers, marketing, analytics, reports, and settings",
+          "Rate limiting, CI on every pull request, and the automated test suite",
+        ],
+      },
+      {
+        id: "implementation",
+        title: "Technical implementation",
+        paragraphs: [
+          "The web application is Next.js, React, and TypeScript. The API is Node.js and Express. PostgreSQL holds the data, with Prisma for the data layer. Shared request and response contracts keep the web app and API aligned.",
+          "Authentication uses server-side sessions. Roles distinguish customers from the merchant administrator. The API is the authority for prices, stock, discounts, and payment state.",
+          "Stock is reserved when an order is placed and released if the unpaid order is cancelled. Checkout supports guest and authenticated customers, Buy Now, and discount codes.",
+          "A simulated payment flow works end to end. Paystack test-mode integration has been implemented, but it has not been validated with a real test key. This case study does not claim verified real payment processing.",
+        ],
+        points: [
+          "REST API with session-based authentication and role-based access",
+          "Database migrations and PostgreSQL constraints around price and stock",
+          "Rate limiting on authentication attempts",
+          "CI on every pull request",
+          "Stock reservation at checkout and release for unpaid orders",
+        ],
+      },
+      {
+        id: "considerations",
+        title: "Engineering considerations",
+        points: [
+          "Prices, stock, discount eligibility, and payment state had to stay on the server so the browser could not set the amount charged.",
+          "Guest and authenticated checkout needed separate cart ownership, then a merge when a guest signed in.",
+          "Stock reservation had to hold under concurrent checkout so two buyers could not both take the last unit.",
+          "Unpaid orders needed a release path so reserved stock and discount uses could return to the catalogue.",
+          "Payment confirmation could not trust the browser return from checkout. Only a verified provider result can mark an order paid.",
+          "Paystack test-mode work is implemented, but it remains unvalidated against a real test key. Simulated payment is the verified end-to-end path.",
+        ],
+      },
+      {
+        id: "testing",
+        title: "Testing",
+        paragraphs: [
+          "The platform is covered by 641 automated tests: 412 API tests, 153 web tests, and 76 end-to-end tests. API tests run against PostgreSQL. End-to-end tests exercise the storefront and merchant workflows in a browser.",
+        ],
+        callout: {
+          label: "Automated test coverage",
+          items: [
+            { term: "API tests", detail: "412" },
+            { term: "Web tests", detail: "153" },
+            { term: "End-to-end tests", detail: "76" },
+            { term: "Total", detail: "641" },
+          ],
+          note: "These figures describe automated tests. They are not user, revenue, or performance metrics.",
+        },
+      },
+      {
+        id: "stage",
+        title: "Stage",
+        paragraphs: [
+          "CommerceHub is complete and deployed. The live application is linked from this page. Remaining payment work is validation of the Paystack test-mode integration with a real test key.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "wyre-energy-management-system",
     description: "Frontend case study of WYRE Energy Management System. Client Admin was built from scratch; Client Dashboard work is shared. Ongoing since 2022.",
     lede: "An enterprise platform for monitoring and managing energy infrastructure across multiple locations. My work is the frontend: I built the Client Admin application, and I share the Client Dashboard with another engineer.",
-    stackNote: "Frontend technologies used on Client Admin and the Client Dashboard. API integration is part of that frontend work.",
+    stackNote: "Frontend technologies used on Client Admin and the Client Dashboard, including Framer Motion on the Solar Overview page. API integration is part of that frontend work.",
     sections: [
       {
         id: "overview",
@@ -67,6 +203,7 @@ export const caseStudies: CaseStudy[] = [
             points: [
               "Codebase modernization and re-engineering",
               "Diesel Overview and Solar Overview pages",
+              "Framer Motion animations and interactions on the Solar Overview page",
               "Additional forms and tables",
               "UI restructuring of existing pages",
               "Frontend performance work",
@@ -91,7 +228,7 @@ export const caseStudies: CaseStudy[] = [
         id: "implementation",
         title: "Technical implementation",
         paragraphs: [
-          "Both applications use React.js, Redux, Ant Design, Chart.js, and Recharts.",
+          "Both applications use React.js, Redux, Ant Design, Chart.js, and Recharts. Framer Motion is part of the frontend work, including animations and interactions on the Solar Overview page.",
           "Performance work on the Client Dashboard addressed how the interface loads and updates. No verified performance percentages are included, because none were established for this case study.",
         ],
         points: [

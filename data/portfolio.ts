@@ -4,6 +4,21 @@ import type { Capability, ExperienceHighlight, Project, ProjectCategoryOption, S
 // Leave `image` unset to keep the neutral case-study artwork. Set `image.src` to a public, brand-safe asset to replace it.
 export const projects: Project[] = [
   {
+    slug: "commercehub",
+    name: "CommerceHub",
+    summary: "Completed, deployed single-merchant e-commerce platform with a customer storefront and a merchant workspace. Checkout uses a simulated payment flow and a Paystack test-mode adapter that has not been validated with a real test key.",
+    category: "e-commerce",
+    status: "completed",
+    stage: "Deployed",
+    domain: "E-commerce",
+    role: "Full-Stack Engineer",
+    contribution: "Designed and built the storefront, merchant workspace, REST API, PostgreSQL data model, authentication, and automated tests.",
+    technologies: ["Next.js", "React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Prisma"],
+    href: "/projects/commercehub",
+    liveUrl: "https://commercehub-store.vercel.app/",
+    featured: true,
+  },
+  {
     slug: "wyre-energy-management-system",
     name: "WYRE Energy Management System",
     summary: "Enterprise energy management software for organizations monitoring infrastructure across branches and devices. I built the Client Admin frontend and share Client Dashboard development with another engineer.",
@@ -14,7 +29,7 @@ export const projects: Project[] = [
     period: "2022 – Present",
     role: "Senior Frontend Engineer",
     contribution: "Primary frontend ownership of Client Admin, now jointly maintained, and shared implementation of the Client Dashboard.",
-    technologies: ["React.js", "Redux", "Ant Design", "Chart.js", "Recharts"],
+    technologies: ["React.js", "Redux", "Ant Design", "Chart.js", "Recharts", "Framer Motion"],
     href: "/projects/wyre-energy-management-system",
     featured: true,
   },
@@ -65,15 +80,17 @@ export const experienceHighlights: ExperienceHighlight[] = [
     organization: "WYRE Energies",
     role: "Senior Frontend Engineer",
     period: "2022 – Present",
-    summary: "Frontend development for the WYRE Energy Management System, including the Client Admin application and Client Dashboard. The work includes React application modernization, feature development, data visualization, API integration, and frontend performance optimization.",
+    summary: "Frontend development for the WYRE Energy Management System, including the Client Admin application and Client Dashboard. The work includes React application modernization, feature development, data visualization, API integration, frontend performance optimization, and Framer Motion animations and interactions on the Solar Overview page.",
     href: "/projects/wyre-energy-management-system",
     linkLabel: "Read the WYRE case study",
   },
 ];
 
-// Existing public destination used by the homepage; no email or form endpoint is configured.
+// Public contact destinations. Email is the primary channel. No form endpoint is configured.
 export const publicContact = {
+  email: "hassan4teck@gmail.com",
   github: "https://github.com/wazkayd",
+  whatsapp: "https://wa.me/2348028066341?text=Hello%20Wasiu%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity.",
 } as const;
 
 export const capabilities: Capability[] = [

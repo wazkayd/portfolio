@@ -16,7 +16,7 @@ export function SiteFooter() {
   return <footer className={styles.footer}>
     <Container className={styles.inner}>
       <div className={styles.intro}>
-        <Link className={styles.brand} href="/#top">Wazka<span aria-hidden="true">.</span></Link>
+        <Link className={styles.brand} href="/#top">Wasiu Hassan<span aria-hidden="true">.</span></Link>
         <p>I build digital products that solve real business problems.</p>
         <Link className={styles.contactLink} href="/contact">Start a conversation <ArrowRight size={15} aria-hidden="true" /></Link>
       </div>

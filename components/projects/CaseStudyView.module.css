@@ -14,6 +14,7 @@
 .meta dt { color: var(--text-muted); font-size: var(--text-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .meta dd { margin: 0; font-size: var(--text-sm); }
 .notice { max-width: 42rem; margin: var(--space-5) 0 0; padding: var(--space-4); border-left: 2px solid var(--color-accent); background: var(--surface-canvas); color: var(--text-secondary); font-size: var(--text-sm); }
+.live { margin: var(--space-5) 0 0; }
 .story { background: var(--surface-canvas); }
 .block { display: grid; grid-template-columns: minmax(9rem, 14rem) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); margin-top: var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--border-subtle); }
 .reveal:first-child .block { margin-top: 0; padding-top: 0; border-top: 0; }

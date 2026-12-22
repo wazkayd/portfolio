@@ -33,6 +33,7 @@ export function CaseStudyView({ project, study, related }: PublishedCaseStudy) {
               <div><dt>Stage</dt><dd>{stage}</dd></div>
             </dl>
             {study.notice && <p className={styles.notice}>{study.notice}</p>}
+            {project.liveUrl && <p className={styles.live}><a className={styles.textLink} href={project.liveUrl} target="_blank" rel="noopener noreferrer">View live application <ArrowRight size={16} aria-hidden="true" /></a></p>}
           </div>
           <ProjectArtwork project={project} />
         </div>

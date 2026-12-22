@@ -28,6 +28,7 @@ export function ProjectCard({ project, categories }: { project: Project; categor
         {project.technologies.map(technology => <li key={technology}>{technology}</li>)}
       </ul>}
       {project.href && <Link className={styles.projectLink} href={project.href} aria-label={`${linkLabel} for ${project.name}`}>{linkLabel} <ArrowUpRight size={16} aria-hidden="true" /></Link>}
+      {project.liveUrl && <a className={styles.projectLink} href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`View the live ${project.name} application`}>View live application <ArrowUpRight size={16} aria-hidden="true" /></a>}
     </div>
   </article>;
 }

@@ -14,10 +14,20 @@ export function ProjectArtwork({ project }: { project: Project }) {
 }
 
 function ProjectMark({ slug }: { slug: string }) {
+  if (slug === "commercehub") return <CommerceHubMark />;
   if (slug === "wyre-energy-management-system") return <WyreMark />;
   if (slug === "imperium-by-sterling-bank") return <ImperiumMark />;
   if (slug === "loan-management-platform") return <LoanMark />;
   return <FallbackMark />;
+}
+
+function CommerceHubMark() {
+  return <svg className={styles.mark} viewBox="0 0 280 200" fill="none" aria-hidden="true">
+    <path d="M78 70h124l-10 78H88L78 70Z" stroke="currentColor" strokeWidth="1.25" />
+    <path d="M104 70V58a36 36 0 0 1 72 0v12" stroke="currentColor" strokeWidth="1.25" />
+    <circle cx="140" cy="112" r="8" fill="var(--color-accent)" />
+    <path d="M96 148h88" stroke="currentColor" strokeWidth="1.25" opacity=".55" />
+  </svg>;
 }
 
 function WyreMark() {
