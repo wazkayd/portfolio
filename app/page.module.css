@@ -26,6 +26,7 @@
 .audienceCard h3, .capabilityCard h3, .projectCard h3, .serviceItem h3 { margin: var(--space-4) 0 var(--space-2); font-size: var(--text-lg); letter-spacing: -.02em; }
 .projectCard p.projectRole { margin: 0 0 var(--space-3); color: var(--text-muted); font-size: var(--text-xs); font-weight: 650; }
 .projectCard .textLink { margin-top: var(--space-4); }
+.projectCard .textLink + .textLink { margin-top: var(--space-2); }
 .audienceCard p, .capabilityCard p, .projectCard p, .serviceItem p { margin: 0; color: var(--text-secondary); font-size: var(--text-sm); }
 .projects { background: var(--surface-canvas); }
 .projects .sectionHead { margin-bottom: var(--space-6); }
@@ -33,7 +34,7 @@
 .emptyProjects > svg { flex: 0 0 auto; margin-top: .25rem; color: var(--color-brand-600); }
 .emptyProjects h3 { margin: 0 0 var(--space-2); font-size: var(--text-md); }
 .emptyProjects p, .experienceNote { margin: 0; color: var(--text-secondary); font-size: var(--text-sm); }
-.projectGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+.projectGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
 .projectTop { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: var(--space-2); color: var(--text-muted); font-size: var(--text-xs); }
 .projectCard p.projectDomain { margin: var(--space-3) 0 0; color: var(--text-muted); font-size: var(--text-xs); font-weight: 650; }
 .projectCard h3 { margin-top: var(--space-2); }

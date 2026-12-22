@@ -10,12 +10,21 @@
 .invitation svg { color: var(--color-brand-600); }
 .invitation p { margin: var(--space-3) 0 0; color: var(--text-secondary); font-size: var(--text-sm); }
 .contactSection { background: var(--surface-secondary); }
-.contactLayout { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: var(--space-8); }
+.contactIntro { max-width: 40rem; }
 .contactIntro h2, .nextStep h2 { max-width: 22ch; margin: var(--space-2) 0 0; font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 400; letter-spacing: -.035em; line-height: var(--line-heading); }
 .contactIntro > p { max-width: 34rem; color: var(--text-secondary); font-size: var(--text-sm); }
 .contactIntro > a { margin-top: var(--space-3); }
-.contactIntro > a svg:first-child { margin-right: .25rem; }
-.note { padding: var(--space-5); border-left: 2px solid var(--color-accent); background: var(--surface-primary); }
+.emailAddress { margin: var(--space-3) 0 0; font-size: var(--text-sm); }
+.emailAddress a { color: var(--text-primary); font-weight: 650; text-decoration: none; }
+.emailAddress a:hover { color: var(--color-brand-600); text-decoration: underline; }
+.channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin: var(--space-7) 0 0; padding: 0; list-style: none; }
+.channel { display: flex; flex-direction: column; min-width: 0; padding: var(--space-5); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--surface-primary); }
+.channelLabel { margin: 0; color: var(--color-brand-600); font-size: var(--text-xs); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.channel h3 { margin: var(--space-2) 0 0; font-family: var(--font-display); font-size: var(--text-xl); font-weight: 400; letter-spacing: -.025em; line-height: var(--line-heading); }
+.channel > p:not(.channelLabel) { margin: var(--space-3) 0 0; color: var(--text-secondary); font-size: var(--text-sm); }
+.channelLink { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); margin-top: auto; padding-top: var(--space-5); color: var(--text-primary); font-size: var(--text-sm); font-weight: 650; text-decoration: none; overflow-wrap: anywhere; }
+.channelLink:hover { color: var(--color-brand-600); }
+.note { margin-top: var(--space-6); padding: var(--space-5); border-left: 2px solid var(--color-accent); background: var(--surface-primary); }
 .note h3 { margin: 0 0 var(--space-2); font-size: var(--text-md); }
 .note p { margin: 0; color: var(--text-secondary); font-size: var(--text-sm); }
 .note p + p { margin-top: var(--space-3); }
@@ -24,5 +33,6 @@
 .links { display: flex; flex-wrap: wrap; gap: var(--space-4); }
 .links a { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text-primary); font-size: var(--text-sm); font-weight: 650; text-decoration: none; }
 .links a:hover { color: var(--color-brand-600); }
-@media (max-width: 52rem) { .heroContent, .contactLayout { grid-template-columns: 1fr; gap: var(--space-6); } .invitation { max-width: 35rem; } }
-@media (max-width: 40rem) { .hero { padding-top: var(--space-4); } .breadcrumb { margin-bottom: var(--space-7); } .hero h1 { max-width: 12ch; font-size: clamp(2.2rem, 11vw, 3.5rem); } .contactLayout { gap: var(--space-5); } .nextStepInner { align-items: flex-start; flex-direction: column; } }
+@media (max-width: 64rem) { .channels { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 52rem) { .heroContent { grid-template-columns: 1fr; gap: var(--space-6); } .invitation { max-width: 35rem; } .channels { grid-template-columns: 1fr; } }
+@media (max-width: 40rem) { .hero { padding-top: var(--space-4); } .breadcrumb { margin-bottom: var(--space-7); } .hero h1 { max-width: 12ch; font-size: clamp(2.2rem, 11vw, 3.5rem); } .channel { padding: var(--space-4); } .nextStepInner { align-items: flex-start; flex-direction: column; } }

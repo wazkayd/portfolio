@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const shareImageSize = { width: 1200, height: 630 };
 export const shareImageContentType = "image/png";
-export const shareImageAlt = "Wazka — Product-minded Software Engineer";
+export const shareImageAlt = "Wasiu Hassan — Senior Frontend Engineer";
 
 export function createShareImage() {
   return new ImageResponse(
@@ -35,7 +35,7 @@ export function createShareImage() {
           >
             W
           </div>
-          <div style={{ display: "flex", marginLeft: 20, fontSize: 36 }}>Wazka</div>
+          <div style={{ display: "flex", marginLeft: 20, fontSize: 36 }}>Wasiu Hassan</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", maxWidth: 980, fontSize: 64, lineHeight: 1.05 }}>

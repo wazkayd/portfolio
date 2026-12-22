@@ -5,10 +5,10 @@ import { createPageMetadata, siteOrigin } from "@/lib/seo";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
-  ...createPageMetadata("Home", "Software engineering and product development portfolio. I build digital products that solve real business problems for teams and founders.", "/"),
+  ...createPageMetadata("Home", "Senior frontend engineering and product development portfolio. I build digital products that solve real business problems for teams and founders.", "/"),
   ...(siteOrigin ? { metadataBase: siteOrigin } : {}),
-  applicationName: "Wazka",
-  title: { default: "Wazka — Product-minded Software Engineer", template: "%s | Wazka" },
+  applicationName: "Wasiu Hassan",
+  title: { default: "Wasiu Hassan — Senior Frontend Engineer", template: "%s | Wasiu Hassan" },
   robots: process.env.VERCEL_ENV === "preview" ? { index: false, follow: false } : { index: true, follow: true },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f7f6f2" }, { media: "(prefers-color-scheme: dark)", color: "#141a19" }] };

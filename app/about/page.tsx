@@ -5,7 +5,7 @@ import { Eyebrow } from "@/components/ui/Text";
 import { createPageMetadata } from "@/lib/seo";
 import styles from "./page.module.css";
 
-export const metadata = createPageMetadata("About", "A product-minded approach to software engineering, collaboration, and building useful digital products with teams and founders.", "/about");
+export const metadata = createPageMetadata("About", "A senior frontend engineer’s approach to software engineering, collaboration, and building useful digital products with teams and founders.", "/about");
 
 const principles = [
   { title: "Start with the need", description: "Understand the people, problem, and constraints before settling on a product or technical direction.", icon: Compass },
@@ -22,7 +22,7 @@ export default function AboutPage() {
           <div>
             <Eyebrow>About</Eyebrow>
             <h1 id="about-title">Software engineering grounded in real product needs<span>.</span></h1>
-            <p className={styles.lede}>I’m an independent software engineer who works with teams to turn real needs into thoughtful, dependable software. I build digital products that solve real business problems.</p>
+            <p className={styles.lede}>I’m a senior frontend engineer who works with teams to turn real needs into thoughtful, dependable software. I build digital products that solve real business problems.</p>
           </div>
           <p className={styles.principle}>Good engineering connects what a product needs to do with the people and businesses it serves.</p>
         </div>

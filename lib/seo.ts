@@ -33,7 +33,7 @@ const shareImage = {
 
 export function createPageMetadata(title: string, description: string, path: string): Metadata {
   const canonical = siteOrigin ? new URL(path, siteOrigin).toString() : undefined;
-  const shareTitle = title === "Home" ? "Wazka — Product-minded Software Engineer" : `${title} | Wazka`;
+  const shareTitle = title === "Home" ? "Wasiu Hassan — Senior Frontend Engineer" : `${title} | Wasiu Hassan`;
 
   return {
     title,
@@ -43,7 +43,7 @@ export function createPageMetadata(title: string, description: string, path: str
       title: shareTitle,
       description,
       type: "website",
-      siteName: "Wazka",
+      siteName: "Wasiu Hassan",
       locale: "en_US",
       ...(canonical ? { url: canonical } : {}),
       // A nested openGraph object replaces the root file image, so each route names it explicitly.

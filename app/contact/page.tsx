@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Github, MessageCircle } from "lucide-react";
+import { ArrowRight, Github, Mail, MessageCircle } from "lucide-react";
 import { LinkButton } from "@/components/ui/Button";
 import { Container, Section } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Text";
@@ -7,7 +7,9 @@ import { publicContact } from "@/data/portfolio";
 import { createPageMetadata } from "@/lib/seo";
 import styles from "./page.module.css";
 
-export const metadata = createPageMetadata("Contact", "Start a conversation about a product challenge, an engineering opportunity, or a collaboration you would like to explore.", "/contact");
+const emailHref = `mailto:${publicContact.email}`;
+
+export const metadata = createPageMetadata("Contact", "Email Wasiu Hassan to discuss a product challenge, an engineering opportunity, or a collaboration. WhatsApp and GitHub are also available.", "/contact");
 
 export default function ContactPage() {
   return <>
@@ -26,17 +28,48 @@ export default function ContactPage() {
     </Section>
 
     <Section className={styles.contactSection} aria-labelledby="contact-path-title">
-      <Container className={styles.contactLayout}>
+      <Container>
         <div className={styles.contactIntro}>
           <Eyebrow>Start a conversation</Eyebrow>
-          <h2 id="contact-path-title">Connect through a public profile.</h2>
-          <p>GitHub is the public contact destination already linked from this portfolio.</p>
-          <LinkButton href={publicContact.github} target="_blank" rel="noopener noreferrer"><Github size={17} aria-hidden="true" /> Visit GitHub profile <ArrowRight size={16} aria-hidden="true" /></LinkButton>
+          <h2 id="contact-path-title">Email is the best way to reach me.</h2>
+          <p>Send a short note about the work, the constraint, and the outcome you want. I read every message that arrives at this address.</p>
+          <LinkButton href={emailHref} aria-label={`Send an email to Wasiu Hassan at ${publicContact.email}`}>
+            <Mail size={17} aria-hidden="true" /> Send me an email <ArrowRight size={16} aria-hidden="true" />
+          </LinkButton>
+          <p className={styles.emailAddress}><a href={emailHref}>{publicContact.email}</a></p>
         </div>
+
+        <ul className={styles.channels}>
+          <li className={styles.channel}>
+            <p className={styles.channelLabel}>Primary</p>
+            <h3>Email</h3>
+            <p>Use email for opportunities, product conversations, and anything that needs a considered reply.</p>
+            <a className={styles.channelLink} href={emailHref} aria-label={`Send an email to ${publicContact.email}`}>
+              <Mail size={16} aria-hidden="true" /> {publicContact.email} <ArrowRight size={15} aria-hidden="true" />
+            </a>
+          </li>
+          <li className={styles.channel}>
+            <p className={styles.channelLabel}>Chat</p>
+            <h3>WhatsApp</h3>
+            <p>If a quicker conversation is useful, start a WhatsApp chat. The message opens with a short introduction from this portfolio.</p>
+            <a className={styles.channelLink} href={publicContact.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Chat with Wasiu Hassan on WhatsApp (opens in a new tab)">
+              <MessageCircle size={16} aria-hidden="true" /> Chat on WhatsApp <ArrowRight size={15} aria-hidden="true" />
+            </a>
+          </li>
+          <li className={styles.channel}>
+            <p className={styles.channelLabel}>Technical profile</p>
+            <h3>GitHub</h3>
+            <p>Review public repositories, including CommerceHub and other implementation work.</p>
+            <a className={styles.channelLink} href={publicContact.github} target="_blank" rel="noopener noreferrer" aria-label="Visit Wasiu Hassan’s GitHub profile (opens in a new tab)">
+              <Github size={16} aria-hidden="true" /> Visit GitHub profile <ArrowRight size={15} aria-hidden="true" />
+            </a>
+          </li>
+        </ul>
+
         <aside className={styles.note}>
-          <h3>About direct contact</h3>
-          <p>No public email address or message-delivery service is configured in this repository, so this page does not include a form that could imply a message was sent.</p>
-          <p>A direct email link or working form can be added when a public address or receiving endpoint is confirmed.</p>
+          <h3>About this page</h3>
+          <p>This page does not include a contact form. A form without a receiving endpoint could imply that a message was sent.</p>
+          <p>Email remains the primary contact method. WhatsApp and GitHub are additional public channels.</p>
         </aside>
       </Container>
     </Section>

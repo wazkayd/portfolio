@@ -23,6 +23,8 @@ export type Project = {
   outcome?: string;
   technologies: string[];
   href?: string;
+  /** Public deployment of the project, when one is available. */
+  liveUrl?: string;
   featured: boolean;
   /** Set this to replace the neutral case-study artwork with a brand-safe asset. */
   image?: ProjectImage;

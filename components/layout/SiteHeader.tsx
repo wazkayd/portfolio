@@ -38,7 +38,7 @@ export function SiteHeader() {
   };
   return <header className={styles.header}>
     <Container className={styles.inner}>
-      <Link className={styles.brand} href="/#top" aria-label="Wazka home"><span className={styles.mark} aria-hidden="true">W</span><span>Wazka<span className={styles.brandDot}>.</span></span></Link>
+      <Link className={styles.brand} href="/#top" aria-label="Wasiu Hassan home"><span className={styles.mark} aria-hidden="true">W</span><span className={styles.wordmark}>Wasiu Hassan<span className={styles.brandDot}>.</span></span></Link>
       <nav id="primary-navigation" className={`${styles.nav} ${open ? styles.navOpen : ""}`} aria-label="Main navigation">
         {links.map((link, index) => {
           const active = link.href === "/#top" ? pathname === "/" : link.href === "/projects" ? pathname === "/projects" || pathname.startsWith("/projects/") : pathname === link.href;
