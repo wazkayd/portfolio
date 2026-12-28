@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Github, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight, Github, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { LinkButton } from "@/components/ui/Button";
 import { Container, Section } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Text";
@@ -9,7 +9,7 @@ import styles from "./page.module.css";
 
 const emailHref = `mailto:${publicContact.email}`;
 
-export const metadata = createPageMetadata("Contact", "Email Wasiu Hassan to discuss a product challenge, an engineering opportunity, or a collaboration. WhatsApp and GitHub are also available.", "/contact");
+export const metadata = createPageMetadata("Contact", "Email Wasiu Hassan to discuss a product challenge, an engineering opportunity, or a collaboration. WhatsApp, GitHub, and LinkedIn are also available.", "/contact");
 
 export default function ContactPage() {
   return <>
@@ -64,12 +64,20 @@ export default function ContactPage() {
               <Github size={16} aria-hidden="true" /> Visit GitHub profile <ArrowRight size={15} aria-hidden="true" />
             </a>
           </li>
+          <li className={styles.channel}>
+            <p className={styles.channelLabel}>Professional profile</p>
+            <h3>LinkedIn</h3>
+            <p>Review professional experience and start a hiring or collaboration conversation from a public profile.</p>
+            <a className={styles.channelLink} href={publicContact.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Visit Wasiu Hassan’s LinkedIn profile (opens in a new tab)">
+              <Linkedin size={16} aria-hidden="true" /> View LinkedIn profile <ArrowRight size={15} aria-hidden="true" />
+            </a>
+          </li>
         </ul>
 
         <aside className={styles.note}>
           <h3>About this page</h3>
           <p>This page does not include a contact form. A form without a receiving endpoint could imply that a message was sent.</p>
-          <p>Email remains the primary contact method. WhatsApp and GitHub are additional public channels.</p>
+          <p>Email remains the primary contact method. WhatsApp, GitHub, and LinkedIn are additional public channels.</p>
         </aside>
       </Container>
     </Section>
