@@ -63,6 +63,22 @@ export const projects: Project[] = [
     href: "/projects/loan-management-platform",
     featured: true,
   },
+  {
+    slug: "barberlink",
+    name: "BarberLink",
+    summary: "Real-time barber booking platform. I contributed as a backend engineer to the REST API for authentication, shops, visits, reviews, subscription billing, and administration. A separate frontend consumes that API.",
+    category: "web-platform",
+    status: "completed",
+    stage: "Delivered",
+    domain: "Booking / Marketplace",
+    period: "July 2026 – September 2026",
+    role: "Backend Engineer",
+    contribution: "Contract backend work on the REST API and data access, including authentication, shop and staff management, visit workflows, reviews, Stripe billing, and administrative APIs.",
+    technologies: ["Node.js 20", "Express 4", "CommonJS", "PostgreSQL", "Sequelize 6", "JWT", "bcrypt", "Joi", "Google Sign-In", "Twilio", "Nodemailer", "Stripe", "Cloudflare R2", "Swagger"],
+    href: "/projects/barberlink",
+    liveUrl: "https://barberlink.uk/",
+    featured: false,
+  },
 ];
 export const featuredProjects = projects.filter(project => project.featured);
 
@@ -84,12 +100,21 @@ export const experienceHighlights: ExperienceHighlight[] = [
     href: "/projects/wyre-energy-management-system",
     linkLabel: "Read the WYRE case study",
   },
+  {
+    organization: "BarberLink",
+    role: "Backend Engineer",
+    period: "July 2026 – September 2026",
+    summary: "Contract engagement on the REST API for a real-time barber booking platform. The backend covers authentication, role-based access, shop and staff management, immediate and planned visits, customer reviews, Stripe subscription billing, and administrative APIs. A separate frontend application consumes this API.",
+    href: "/projects/barberlink",
+    linkLabel: "Read the BarberLink case study",
+  },
 ];
 
 // Public contact destinations. Email is the primary channel. No form endpoint is configured.
 export const publicContact = {
   email: "hassan4teck@gmail.com",
   github: "https://github.com/wazkayd",
+  linkedin: "https://www.linkedin.com/in/wasiu-hassan-3825b4201/",
   whatsapp: "https://wa.me/2348028066341?text=Hello%20Wasiu%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity.",
 } as const;
 

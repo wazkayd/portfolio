@@ -18,6 +18,7 @@ function ProjectMark({ slug }: { slug: string }) {
   if (slug === "wyre-energy-management-system") return <WyreMark />;
   if (slug === "imperium-by-sterling-bank") return <ImperiumMark />;
   if (slug === "loan-management-platform") return <LoanMark />;
+  if (slug === "barberlink") return <BarberLinkMark />;
   return <FallbackMark />;
 }
 
@@ -59,6 +60,18 @@ function LoanMark() {
     <rect x="48" y="44" width="22" height="22" rx="5" fill="var(--color-accent)" />
     <rect x="48" y="88" width="22" height="22" rx="5" fill="currentColor" />
     <rect x="48" y="132" width="22" height="22" rx="5" fill="currentColor" />
+  </svg>;
+}
+
+function BarberLinkMark() {
+  return <svg className={styles.mark} viewBox="0 0 280 200" fill="none" aria-hidden="true">
+    <rect x="78" y="42" width="124" height="116" rx="12" stroke="currentColor" strokeWidth="1.25" />
+    <path d="M78 78h124" stroke="currentColor" strokeWidth="1.25" />
+    <path d="M112 42v20M168 42v20" stroke="currentColor" strokeWidth="1.25" />
+    <circle cx="118" cy="112" r="6" fill="currentColor" />
+    <circle cx="150" cy="112" r="6" fill="var(--color-accent)" />
+    <circle cx="182" cy="112" r="6" fill="currentColor" />
+    <path d="M104 142h72" stroke="currentColor" strokeWidth="1.25" opacity=".55" />
   </svg>;
 }
 

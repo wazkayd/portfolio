@@ -17,7 +17,7 @@
 .emailAddress { margin: var(--space-3) 0 0; font-size: var(--text-sm); }
 .emailAddress a { color: var(--text-primary); font-weight: 650; text-decoration: none; }
 .emailAddress a:hover { color: var(--color-brand-600); text-decoration: underline; }
-.channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); margin: var(--space-7) 0 0; padding: 0; list-style: none; }
+.channels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin: var(--space-7) 0 0; padding: 0; list-style: none; }
 .channel { display: flex; flex-direction: column; min-width: 0; padding: var(--space-5); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--surface-primary); }
 .channelLabel { margin: 0; color: var(--color-brand-600); font-size: var(--text-xs); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 .channel h3 { margin: var(--space-2) 0 0; font-family: var(--font-display); font-size: var(--text-xl); font-weight: 400; letter-spacing: -.025em; line-height: var(--line-heading); }
@@ -33,6 +33,6 @@
 .links { display: flex; flex-wrap: wrap; gap: var(--space-4); }
 .links a { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--text-primary); font-size: var(--text-sm); font-weight: 650; text-decoration: none; }
 .links a:hover { color: var(--color-brand-600); }
-@media (max-width: 64rem) { .channels { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 80rem) { .channels { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 52rem) { .heroContent { grid-template-columns: 1fr; gap: var(--space-6); } .invitation { max-width: 35rem; } .channels { grid-template-columns: 1fr; } }
 @media (max-width: 40rem) { .hero { padding-top: var(--space-4); } .breadcrumb { margin-bottom: var(--space-7); } .hero h1 { max-width: 12ch; font-size: clamp(2.2rem, 11vw, 3.5rem); } .channel { padding: var(--space-4); } .nextStepInner { align-items: flex-start; flex-direction: column; } }

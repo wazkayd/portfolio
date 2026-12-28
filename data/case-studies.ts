@@ -453,4 +453,157 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
   },
+  {
+    slug: "barberlink",
+    description: "Backend case study of BarberLink, a real-time barber booking platform. Contract REST API work from July to September 2026, consumed by a separate frontend.",
+    lede: "A real-time booking platform for barber shops. I contributed as a backend engineer on a contract from July to September 2026, building REST API and data-access functionality that a separate frontend application consumes.",
+    notice: "Contract engagement. This case study describes verified backend API work. It does not claim ownership of the product, the public website, or the separate frontend, and it does not include usage or business metrics.",
+    stackNote: "Technologies used for the REST API, data access, validation, and integrations. The public website is a separate frontend.",
+    sections: [
+      {
+        id: "overview",
+        title: "Overview",
+        paragraphs: [
+          "BarberLink is a real-time barber booking platform. Customers can find shops and book visits. Shop owners, barbers, and administrators use the same backend for their own workflows.",
+          "My role was Backend Engineer on a contract from July 2026 to September 2026. I contributed to the REST API and the data access behind it. A separate frontend application consumes that API. I did not build that frontend.",
+        ],
+      },
+      {
+        id: "context",
+        title: "Product context",
+        paragraphs: [
+          "A booking product has to serve more than one kind of user. Customers need discovery and visits. Shops need profiles, staff, opening hours, services, and a way to hear about new visits. Owners need reviews and subscription billing. Administrators need a way to look across users and shops.",
+          "The engagement was a delivered contract. This case study stays with the backend functionality I contributed. It does not treat the public website as my work, and it does not report customer counts, booking volumes, or revenue.",
+        ],
+      },
+      {
+        id: "architecture",
+        title: "Backend architecture and responsibilities",
+        paragraphs: [
+          "The backend is a REST API on Node.js 20 and Express 4, using CommonJS. PostgreSQL holds the data, with Sequelize 6 as the data-access layer. The API is the boundary the separate frontend calls.",
+          "The contribution was backend functionality for customers, shop owners, barbers, and administrators, plus the data access those routes rely on.",
+        ],
+        points: [
+          "REST API and PostgreSQL data access consumed by a separate frontend",
+          "Authentication and role-based access",
+          "Shop profiles, staff, services, and nearby discovery",
+          "Immediate and planned visit workflows",
+          "Customer reviews and shop-owner replies",
+          "Shop-owner subscription billing",
+          "Administrative APIs for users, shops, statistics, and questionnaires",
+        ],
+      },
+      {
+        id: "functionality",
+        title: "Product functionality",
+        paragraphs: [
+          "The areas below are backend workflows. Each one is exposed through the API for the separate frontend to use.",
+        ],
+        panels: [
+          {
+            label: "Access",
+            title: "Authentication and roles",
+            paragraphs: [
+              "People can sign in with email and password, a phone one-time passcode, or Google Sign-In. Access then follows the role: customer, shop owner, barber, or administrator.",
+            ],
+            points: [
+              "Email and password authentication",
+              "Phone one-time passcodes",
+              "Google Sign-In",
+              "Role-based access for customers, shop owners, barbers, and administrators",
+            ],
+          },
+          {
+            label: "Shops",
+            title: "Shop and staff management",
+            paragraphs: [
+              "Shop records carry the information a customer needs before booking, and the staff who work at that shop.",
+            ],
+            points: [
+              "Shop profiles",
+              "Opening hours",
+              "Services and price ranges",
+              "Shop images",
+              "Nearby shop discovery",
+              "Staff associated with a shop",
+            ],
+          },
+          {
+            label: "Visits",
+            title: "Immediate and planned visits",
+            paragraphs: [
+              "Go Now is the immediate-visit flow. Planned visits are booked ahead. Both workflows can send a WhatsApp notification to the shop.",
+            ],
+            points: [
+              "Go Now, for an immediate visit",
+              "Planned visits",
+              "WhatsApp notifications to shops",
+            ],
+          },
+          {
+            label: "Reputation and billing",
+            title: "Reviews and subscriptions",
+            paragraphs: [
+              "Customers can leave reviews, and shop owners can reply. Shop owners also have subscription billing through Stripe.",
+            ],
+            points: [
+              "Customer reviews",
+              "Shop-owner replies",
+              "Shop-owner subscription billing through Stripe",
+            ],
+          },
+          {
+            label: "Operations",
+            title: "Administration",
+            paragraphs: [
+              "Administrative APIs cover the records an operator needs across the platform.",
+            ],
+            points: [
+              "User administration",
+              "Shop administration",
+              "Statistics",
+              "Questionnaires",
+            ],
+          },
+        ],
+      },
+      {
+        id: "implementation",
+        title: "Technical implementation",
+        paragraphs: [
+          "Request validation uses Joi. Passwords are handled with bcrypt, and authenticated API access uses JWT. Google Sign-In is a second sign-in path alongside email and password and phone one-time passcodes.",
+          "Twilio sends SMS and WhatsApp messages, including visit notifications to shops. Nodemailer sends mail over SMTP. Stripe is the subscription billing provider for shop owners. Shop images are stored with Cloudflare R2. Swagger describes the API as OpenAPI.",
+          "These integrations sit behind the API. The separate frontend calls the API. It does not talk to the database, and this case study does not describe that frontend’s implementation.",
+        ],
+        points: [
+          "Node.js 20, Express 4, and CommonJS",
+          "PostgreSQL with Sequelize 6",
+          "JWT, bcrypt, and Joi validation",
+          "Google Sign-In, Twilio, and Nodemailer",
+          "Stripe subscription billing",
+          "Cloudflare R2 for shop images",
+          "Swagger / OpenAPI for the API description",
+        ],
+      },
+      {
+        id: "considerations",
+        title: "Engineering considerations",
+        points: [
+          "Customers, shop owners, barbers, and administrators share one API, so each route had to allow only the roles that should use it.",
+          "Email and password, phone one-time passcodes, and Google Sign-In had to resolve to the same account model.",
+          "Go Now and planned visits are different bookings. Shop notification still had to go out on WhatsApp for both.",
+          "Subscription state and charges stay with Stripe on the server. The API does not trust a browser to decide whether a shop is subscribed.",
+          "Shop images are stored in Cloudflare R2 and referenced by the API. Storage credentials stay on the server.",
+          "The frontend is a separate application. Backend changes had to remain usable through the API without taking ownership of that interface.",
+        ],
+      },
+      {
+        id: "stage",
+        title: "Stage",
+        paragraphs: [
+          "The contract ran from July 2026 to September 2026 and was delivered. The public website is linked from this page. That site is the separate frontend. This case study covers the REST API and data access I contributed.",
+        ],
+      },
+    ],
+  },
 ];
